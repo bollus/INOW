@@ -1,0 +1,183 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+ <sys:Double x:Key="EdgeBrightness">1</sys:Double>
+ <SolidColorBrush x:Key="Ink" Color="#272E3B"/>
+ <SolidColorBrush x:Key="JsonField" Color="#234A82"/>
+ <SolidColorBrush x:Key="JsonString" Color="#116454"/>
+ <SolidColorBrush x:Key="JsonLiteral" Color="#7742A1"/>
+ <SolidColorBrush x:Key="BodyInk" Color="#353D4B"/>
+ <SolidColorBrush x:Key="Secondary" Color="#545E70"/>
+ <SolidColorBrush x:Key="Blue" Color="#0064DC"/>
+ <SolidColorBrush x:Key="InlineHover" Color="#12212228"/>
+ <SolidColorBrush x:Key="StackNear" Color="#C0EDF1FA"/>
+ <SolidColorBrush x:Key="StackFar" Color="#88D3E0F6"/>
+ <SolidColorBrush x:Key="InlinePress" Color="#22212228"/>
+ <SolidColorBrush x:Key="SuccessInk" Color="#12804A"/>
+ <SolidColorBrush x:Key="NotificationTitle" Color="#202126"/>
+ <SolidColorBrush x:Key="NotificationBody" Color="#34353A"/>
+ <SolidColorBrush x:Key="NotificationMeta" Color="#595A61"/>
+ <SolidColorBrush x:Key="WarningInk" Color="#974108"/>
+ <SolidColorBrush x:Key="ConfirmFill" Color="#0066D6"/>
+ <SolidColorBrush x:Key="CanvasBase" Color="#C7DFFF"/>
+ <SolidColorBrush x:Key="StatusInk" Color="#37455A"/>
+ <SolidColorBrush x:Key="MutedInk" Color="#485163"/>
+ <SolidColorBrush x:Key="Divider" Color="#1E263957"/>
+ <SolidColorBrush x:Key="Hover" Color="#100049A9"/>
+ <SolidColorBrush x:Key="Pressed" Color="#24003480"/>
+ <SolidColorBrush x:Key="ButtonFill" Color="#ABFFFFFF"/>
+ <SolidColorBrush x:Key="PopupButton" Color="#AEFFFFFF"/>
+ <SolidColorBrush x:Key="PanelFill" Color="#9CFFFFFF"/>
+ <SolidColorBrush x:Key="InputFill" Color="#BFFFFFFF"/>
+ <SolidColorBrush x:Key="SelectionFill" Color="#75FFFFFF"/>
+ <SolidColorBrush x:Key="SelectionEdge" Color="#870078F7"/>
+ <SolidColorBrush x:Key="SideSelected" Color="#DDFFFFFF"/>
+ <SolidColorBrush x:Key="SideActiveInk" Color="#075DBB"/>
+ <SolidColorBrush x:Key="RowHover" Color="#39FFFFFF"/>
+ <SolidColorBrush x:Key="ScrollThumb" Color="#45273148"/>
+ <SolidColorBrush x:Key="ScrollHot" Color="#89273148"/>
+ <SolidColorBrush x:Key="SwitchFill" Color="#553C3C43"/>
+ <SolidColorBrush x:Key="SegmentFill" Color="#1A3C3C43"/>
+ <SolidColorBrush x:Key="PillFill" Color="#FFFFFF"/>
+ <SolidColorBrush x:Key="SurfaceFill" Color="#EFFFFFFF"/>
+ <SolidColorBrush x:Key="SliderFill" Color="#243C4258"/>
+ <SolidColorBrush x:Key="ChromeFill" Color="#7CFFFFFF"/>
+ <SolidColorBrush x:Key="ChromeLine" Color="#9DFFFFFF"/>
+ <SolidColorBrush x:Key="Dimmer" Color="#40303346"/>
+ <SolidColorBrush x:Key="ToolFill" Color="#F4FAFBFF"/>
+ <SolidColorBrush x:Key="TrayFill" Color="#FFFFFF"/>
+ <SolidColorBrush x:Key="TrayLine" Color="#E2E5EB"/>
+ <SolidColorBrush x:Key="TrayFocus" Color="#EDF3FF"/>
+ <SolidColorBrush x:Key="TrayHover" Color="#F0F3F7"/>
+ <SolidColorBrush x:Key="TrayPressed" Color="#E1EAF6"/>
+ <SolidColorBrush x:Key="DangerInk" Color="#D0232A"/>
+ <!-- An in-window backdrop, also used under synthetic cards in the preview. -->
+ <DrawingBrush x:Key="Sky" ViewboxUnits="Absolute" Viewbox="0 0 1200 800" Stretch="Fill">
+  <DrawingBrush.Drawing><DrawingGroup>
+    <GeometryDrawing Geometry="M0 0 H1200 V800 H0 Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint="0,.6" EndPoint=".93,.22">
+       <GradientStop Color="#3C74FF" Offset="0"/>
+       <GradientStop Color="#79C7FF" Offset="0.29"/>
+       <GradientStop Color="#B1EBFF" Offset="0.54"/>
+       <GradientStop Color="#FFDEB9" Offset="0.78"/>
+       <GradientStop Color="#FF95AB" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M0 0 H420 C147 178 360 369 0 622 Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="1,.8">
+       <GradientStop Color="#89E2FF" Offset="0"/>
+       <GradientStop Color="#30AFF7" Offset="0.48"/>
+       <GradientStop Color="#1B5CEE" Offset="0.78"/>
+       <GradientStop Color="#5438EC" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M0 0 H635 C422 69 353 285 211 331 Q81 374 0 575 Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint=".05,.22" EndPoint=".76,.86">
+       <GradientStop Color="#2FC8FD" Offset="0"/>
+       <GradientStop Color="#5473FF" Offset="0.3"/>
+       <GradientStop Color="#0846CF" Offset="0.52"/>
+       <GradientStop Color="#1242BF" Offset="0.57"/>
+       <GradientStop Color="#0099FF" Offset="0.69"/>
+       <GradientStop Color="#82F9FF" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M0 510 C145 220 402 406 563 0 H839 C564 110 697 396 383 559 C198 649 269 774 184 800 H0 Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint=".22,.1" EndPoint=".75,.63">
+       <GradientStop Color="#70E4FF" Offset="0"/>
+       <GradientStop Color="#03A9FF" Offset="0.28"/>
+       <GradientStop Color="#0384F3" Offset="0.35"/>
+       <GradientStop Color="#2860F1" Offset="0.41"/>
+       <GradientStop Color="#A7C2FF" Offset="0.63"/>
+       <GradientStop Color="#CAF6FF" Offset="0.78"/>
+       <GradientStop Color="#ABE7FF" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M0 701 C145 343 567 477 638 167 C591 524 180 360 0 748 Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint="0,.91" EndPoint=".82,.23">
+       <GradientStop Color="#2CA6FF" Offset="0"/>
+       <GradientStop Color="#9ADFFF" Offset="0.45"/>
+       <GradientStop Color="#F1FEFF" Offset="0.75"/>
+       <GradientStop Color="#94DAFF" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M194 800 C474 303 790 671 891 0 H1200 V800Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint=".13,.13" EndPoint=".9,.88">
+       <GradientStop Color="#FDF6FF" Offset="0"/>
+       <GradientStop Color="#FFBBD9" Offset="0.31"/>
+       <GradientStop Color="#FB75B4" Offset="0.46"/>
+       <GradientStop Color="#FF9581" Offset="0.53"/>
+       <GradientStop Color="#FED1B6" Offset="0.72"/>
+       <GradientStop Color="#DE59A8" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M378 800 C415 583 801 517 911 238 S1113 29 1200 0 V800 Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint=".15,.35" EndPoint=".8,.93">
+       <GradientStop Color="#FFEBCE" Offset="0"/>
+       <GradientStop Color="#FEB3C7" Offset="0.17"/>
+       <GradientStop Color="#F26EAB" Offset="0.26"/>
+       <GradientStop Color="#ED9BE7" Offset="0.48"/>
+       <GradientStop Color="#9560FF" Offset="0.91"/>
+       <GradientStop Color="#4A4CDC" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M0 756 C303 543 558 806 776 520 C928 328 905 114 1200 34 V800 H0Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint=".33,.24" EndPoint=".74,.95">
+       <GradientStop Color="#B7EAFF" Offset="0"/>
+       <GradientStop Color="#79A3FF" Offset="0.32"/>
+       <GradientStop Color="#7167F9" Offset="0.48"/>
+       <GradientStop Color="#513DD9" Offset="0.68"/>
+       <GradientStop Color="#2973F9" Offset="0.9"/>
+       <GradientStop Color="#49D9FF" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M0 785 C309 514 703 926 906 391 Q1090 -8 1200 83 V800 H0 Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint=".4,.27" EndPoint=".6,1">
+       <GradientStop Color="#39BCFFFF" Offset="0"/>
+       <GradientStop Color="#939BE8FF" Offset="0.3"/>
+       <GradientStop Color="#B44674F5" Offset="0.54"/>
+       <GradientStop Color="#CA3D27DA" Offset="0.85"/>
+       <GradientStop Color="#544AE8" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M766 800 C995 677 975 250 1200 260 V800 Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint=".12,.53" EndPoint=".91,.8">
+       <GradientStop Color="#70A9FF" Offset="0"/>
+       <GradientStop Color="#263DD6" Offset="0.22"/>
+       <GradientStop Color="#3961FB" Offset="0.4"/>
+       <GradientStop Color="#31AFFF" Offset="0.62"/>
+       <GradientStop Color="#B3FFFF" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+    <GeometryDrawing Geometry="M0 0 H1200 V800 H0 Z">
+     <GeometryDrawing.Brush>
+      <LinearGradientBrush StartPoint=".5,0" EndPoint=".5,1">
+       <GradientStop Color="#CAEBFAFF" Offset="0"/>
+       <GradientStop Color="#A4DDF0FF" Offset=".105"/>
+       <GradientStop Color="#3FBFE6FF" Offset=".32"/>
+       <GradientStop Color="#50F1E7FF" Offset=".69"/>
+       <GradientStop Color="#1DABA2FF" Offset="1"/>
+      </LinearGradientBrush>
+     </GeometryDrawing.Brush>
+    </GeometryDrawing>
+  </DrawingGroup></DrawingBrush.Drawing>
+ </DrawingBrush>
+</ResourceDictionary>

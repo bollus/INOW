@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Product>INOW</Product>
+    <AssemblyTitle>INOW · iPhone Notifications on Windows</AssemblyTitle>
+    <Description>iPhone Notifications on Windows</Description>
+    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>INOW.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Vortice.DirectComposition" Version="3.8.3"/>
+    <None Update="Composition-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
+    <Resource Include="INOW.ico"/>
+    <Resource Include="Brand.png"/>
+    <Resource Include="Lens.ps"/>
+    <EmbeddedResource Include="Emoji.zip" LogicalName="INOW.Emoji.zip"/>
+    <EmbeddedResource Include="Emoji-LICENSE.txt" LogicalName="INOW.Emoji-LICENSE.txt"/>
+    <None Update="Emoji-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
+  </ItemGroup>
+</Project>

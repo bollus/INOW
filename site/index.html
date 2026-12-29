@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INOW · iPhone Notifications on Windows</title>
+<meta name="description" content="INOW 通过蓝牙把 iPhone 通知带到 Windows 桌面。复制微信验证码、按发送者折叠通知、筛选最近的消息。手机无需安装 App。">
+<link rel="icon" href="assets/inow.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="page.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M1 1h10.2v10.2H1zm11.8 0H23v10.2H12.8zM1 12.8h10.2V23H1zm11.8 0H23V23H12.8z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.65" fill="none"/><path fill="currentColor" d="M9 7.8Q9 7 9.8 7.5l7 4q.9.5 0 1l-7 4Q9 17 9 16.2Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="bt" viewBox="0 0 24 24"><path d="m5 6 13 12-6 5V1l6 5L5 18"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 4 1.5 5 2 6.5a1 1 0 0 1-1 1.5H5a1 1 0 0 1-1-1.5C4.5 15 6 14 6 10ZM12 2v2m-2 17q2 2 4 0"/></symbol>
+</svg>
+<header>
+ <nav class="wrap" aria-label="主导航">
+  <a href="#top" class="logo" title="iPhone Notifications on Windows"><img src="assets/inow.png" width="32" height="32" alt="">INOW</a>
+  <div id="links"><a href="#features">功能亮点</a><a href="#start">快速上手</a><a href="#faq">常见问题</a></div>
+  <a class="button small" href="INOW-Windows-x64.zip" download>下载</a>
+  <button id="menu" aria-controls="links" aria-expanded="false" aria-label="导航菜单"><i></i><i></i></button>
+ </nav>
+</header>
+<main id="top">
+ <section class="hero">
+  <div class="intro">
+   <h1>iPhone 通知，<span>直达 Windows。</span></h1>
+   <p>蓝牙直连，通知实时浮现在电脑桌面。<br class="mobile">无需在 iPhone 上安装 App。</p>
+   <div class="actions">
+    <a class="button" href="INOW-Windows-x64.zip" download><svg><use href="#win"/></svg>下载 Windows 版</a>
+    <button class="play" id="watch">观看演示 <svg><use href="#play"/></svg></button>
+   </div>
+  </div>
+  <div class="showcase" role="img" aria-label="iPhone 和 Windows 笔记本电脑同时显示微信、日历和邮件通知">
+    <div class="devices" aria-hidden="true"></div>
+  </div>
+ </section>
+ <section id="features" class="feature wrap">
+  <div class="section-title"><div class="label">通知中心</div><h2>消息再多，<br class="mobile">也有条理。</h2>
+  <p>按发送者或应用折叠短时间内的通知，点一下就能展开。<br>只看最近一小时，或切回全部。较早的消息仍保留在本机。</p></div>
+  <div class="switches" role="group" aria-label="切换界面预览">
+    <button aria-pressed="true" data-view="center">浅色</button><button aria-pressed="false" data-view="dark">深色</button><button aria-pressed="false" data-view="settings">通知整理</button>
+  </div>
+  <button class="screens" aria-label="放大当前界面截图" aria-haspopup="dialog">
+   <img id="center" loading="lazy" src="assets/center.png" width="1192" height="780" alt="通知中心浅色模式，左侧筛选应用，中间搜索消息，右侧查看详情">
+   <img id="dark" loading="lazy" src="assets/dark.png" width="1192" height="780" alt="深色模式下的通知历史" aria-hidden="true">
+   <img id="settings" loading="lazy" src="assets/settings.png" width="1192" height="780" alt="按发送者折叠五分钟内的通知，列表仅显示最近一小时" aria-hidden="true">
+  </button>
+  <p class="view-note" aria-live="polite" id="viewNote">按应用筛选或搜索正文，搜索时自动展开匹配的消息。</p>
+ </section>
+ <section class="codes wrap split">
+  <div>
+   <div class="label">微信快捷操作</div><h2>收到的码，<br>点一下就复制。</h2>
+   <p>微信里的验证码、CDK 和常见 API 密钥都能直接复制。识别出的密钥只露出末四位。</p>
+   <p>同一条消息里还有网址？链接单独一行，先看清地址，再决定是否打开。</p>
+   <button id="foldDemo" aria-controls="chatSample" aria-expanded="false">展开这组通知</button>
+  </div>
+  <div id="chatSample" role="group" aria-label="微信通知堆叠演示">
+    <div class="sample-header"><span>微信</span><button id="foldLess" type="button">收起</button></div>
+    <div id="sampleCards"></div>
+    <button id="foldOpen" type="button" aria-label="展开林晓的三条通知"></button>
+  </div>
+ </section>
+ <section class="privacy">
+  <div class="wrap split">
+    <div><div class="label">微信通知</div><h2>显示多少，<br>你来决定。</h2>
+    <p>共享屏幕时，可以隐藏微信正文。要识别验证码，请选择“发送者和内容”，并允许 iPhone 共享通知预览。</p>
+    <div class="switches" role="group" aria-label="微信通知内容预览"><button data-private="0" aria-pressed="false">仅提示</button><button data-private="1" aria-pressed="true">仅发送者</button><button data-private="2" aria-pressed="false">发送者和内容</button></div>
+    </div>
+    <div class="preview" aria-live="polite"><div id="privateNote"></div></div>
+  </div>
+ </section>
+ <section id="start" class="wrap start">
+   <div class="section-title"><div class="label">快速上手</div><h2>三步，连上 iPhone。</h2></div>
+   <ol>
+    <li><svg><use href="#down"/></svg><h3>1. 打开 INOW</h3><p>将压缩包解压到固定文件夹，双击 INOW.exe。首次打开时，可选择开机启动。</p></li>
+    <li><svg><use href="#bt"/></svg><h3>2. 蓝牙配对</h3><p>在 Windows 蓝牙设置中配对 iPhone。右键点击托盘里的蓝色气泡，选择已配对的 iPhone。</p></li>
+    <li><svg><use href="#bell"/></svg><h3>3. 允许共享通知</h3><p>在 iPhone 的蓝牙设置里，点电脑名称旁的 ⓘ，打开“共享系统通知”。连接后试着收一条新消息。</p></li>
+   </ol>
+ </section>
+ <section class="questions" id="faq"><div class="wrap narrow">
+   <h2>常见问题</h2>
+   <details><summary>电脑需要什么配置？</summary><p>支持 Windows 10（2004 或更高版本）及 Windows 11 的 x64 电脑，需要支持低功耗蓝牙。压缩包已包含 .NET 桌面运行时。当前版本未签名，首次运行时 Windows 可能会显示提示。</p></details>
+   <details><summary>需要在 iPhone 上安装 App 吗？</summary><p>无需安装。INOW 使用 iPhone 的蓝牙通知服务。电脑与手机须在蓝牙连接范围内，断开后会自动尝试重连。</p></details>
+   <details><summary>为什么收不到微信通知？</summary><p>先检查新消息是否出现在 iPhone 通知中心。如果微信的“显示预览”设为“永不”，可以尝试改为“解锁时”。实际能收到的内容取决于 iPhone 和应用的通知设置。</p></details>
+   <details><summary>哪些通知会折叠？</summary><p>默认把同一应用、同一发送者五分钟内的消息放在一起。INOW 根据通知标题判断发送者，同名联系人可能归为一组。可在“设置”中的“通知整理”里改成按应用、调整时段或关闭折叠。搜索和批量选择时会自动展开。</p></details>
+   <details><summary>验证码和链接如何处理？</summary><p>识别在本机完成，可能漏识别或识别错误。点击带复制图标的内容前请核对，验证码和密钥请勿转发。网址先显示目标域名和完整地址，短链接等需额外确认。预览无法排除所有钓鱼风险。</p></details>
+   <details><summary>通知会保存在哪里？</summary><p>通知默认以明文保存在本机，可能包含私信、验证码和完整密钥。缩短列表时间范围或遮住密钥不会改动原文。点击“通知文件夹”可查看保存位置。“原始数据”提供 JSON 分色、HEX 展开和完整原文复制。可在设置中关闭自动保存，或单条、批量删除已有记录。</p></details>
+   <details><summary>关闭窗口后，还能收到通知吗？</summary><p>关闭主窗口后，INOW 会留在系统托盘。开启“开机启动”，登录 Windows 后会自动连接上次选择的 iPhone。要完全退出，请右键点击托盘图标，选择“退出 INOW”。</p></details>
+ </div></section>
+ <section class="closing"><img src="assets/inow.png" width="76" height="76" alt=""><h2>INOW</h2>
+  <p lang="en">iPhone Notifications on Windows</p>
+  <a class="button" href="INOW-Windows-x64.zip" download><svg><use href="#win"/></svg>下载 Windows 版</a>
+  <p>Windows 10 / 11 · x64 · 77.6 MB</p>
+ </section>
+</main>
+<footer><div class="wrap"><b>INOW</b><a href="#top">回到顶部 ↑</a></div></footer>
+<dialog id="demo" aria-labelledby="demoTitle">
+ <div class="player">
+  <button aria-label="关闭演示" id="close">×</button>
+  <h2 id="demoTitle">通知如何到达桌面</h2>
+  <div class="devices" aria-hidden="true"></div>
+  <div class="player-controls"><button id="pause">暂停</button><div><i></i></div><button id="replay">重播</button></div>
+ </div>
+</dialog>
+<dialog id="zoom" aria-label="放大查看界面">
+ <form method="dialog"><button aria-label="关闭大图">×</button></form>
+ <div class="image-view"><img alt=""></div>
+</dialog>
+</body>
+</html>

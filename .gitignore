@@ -1,0 +1,26 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+
+# Distribution archives and generated previews. Emoji.zip is a build input.
+*.zip
+!/Emoji.zip
+/*-preview.png
+!/history-preview.png
+!/history-dark-preview.png
+!/settings-preview.png
+!/settings-dark-preview.png
+!/popup-dark-preview.png
+!/menu-preview.png
+!/menu-dark-preview.png
+!/emoji-preview.png
+!/raw-preview.png
+
+# Local captures, settings and diagnostic logs
+Samples/
+settings.json
+*.log
+.env
+.env.*

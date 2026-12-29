@@ -1,0 +1,34 @@
+<UserControl x:Class="Inow.QuickActions" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:Inow" Visibility="Collapsed" Focusable="False">
+ <!-- Both faces take part in measurement so even a four-digit code keeps its width. -->
+ <StackPanel x:Name="Overflow">
+  <Grid x:Name="CopySlot" HorizontalAlignment="Left">
+   <Button x:Name="CopyButton" Click="CopyCode" Style="{DynamicResource TextAction}" AutomationProperties.LiveSetting="Polite">
+    <Grid IsHitTestVisible="False">
+     <StackPanel Orientation="Horizontal" x:Name="CopyContents" HorizontalAlignment="Center" Margin="3,0">
+      <TextBlock x:Name="CopyLabel" FontWeight="Medium" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"/>
+      <Viewbox x:Name="CopyGlyph" Width="11" Height="11" Margin="4,0,0,0" VerticalAlignment="Center">
+       <Path Style="{DynamicResource LineIcon}" StrokeThickness="1.55" Data="{DynamicResource CopyMark}"/>
+      </Viewbox>
+     </StackPanel>
+     <StackPanel x:Name="Feedback" Orientation="Horizontal" HorizontalAlignment="Center" Margin="3,0" Opacity="0">
+      <TextBlock x:Name="FeedbackLabel" VerticalAlignment="Center" Text="已复制"/>
+      <Grid Width="14" Height="16" Margin="3,0,0,0">
+       <Path x:Name="Tick" Style="{DynamicResource LineIcon}" Data="{DynamicResource CheckMark}" Stroke="{DynamicResource SuccessInk}"
+             StrokeThickness="1.9" StrokeDashArray="11 11" StrokeDashCap="Round"/>
+       <Path x:Name="Retry" Style="{DynamicResource LineIcon}" Data="{DynamicResource RetryMark}" Visibility="Hidden"/>
+      </Grid>
+     </StackPanel>
+    </Grid>
+   </Button>
+  </Grid>
+  <Grid x:Name="LinkSlot" HorizontalAlignment="Left">
+   <Button x:Name="LinkButton" Click="Review" Style="{DynamicResource TextAction}">
+    <DockPanel IsHitTestVisible="False" Margin="3,0">
+     <Path x:Name="LinkGlyph" DockPanel.Dock="Right" Style="{DynamicResource LineIcon}" Margin="5,1,1,0" StrokeThickness="1.25" Data="M1,9 L9,1 M2.5,1 H9 V7.5"/>
+     <TextBlock x:Name="LinkLabel" TextDecorations="{DynamicResource LinkRule}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+    </DockPanel>
+   </Button>
+  </Grid>
+ </StackPanel>
+</UserControl>

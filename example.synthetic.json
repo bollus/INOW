@@ -1,0 +1,21 @@
+﻿{
+  "Origin": "模拟样本，仅示意字段格式，非用户手机数据",
+  "ReceivedAt": null,
+  "NotificationSourceHex": "0000040278563412",
+  "EventID": 0,
+  "EventFlags": 0,
+  "CategoryID": 4,
+  "CategoryCount": 2,
+  "NotificationUID": 305419896,
+  "Exchanges": [
+    {
+      "Command": "GetNotificationAttributes",
+      "ControlPointHex": "00785634120001C000",
+      "DataSourceHex": "0078563412000F00636F6D2E74656E63656E742E78696E010600E69E97E69993",
+      "Attributes": {
+        "AppIdentifier": "com.tencent.xin",
+        "Title": "林晓"
+      }
+    }
+  ]
+}

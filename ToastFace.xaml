@@ -1,0 +1,25 @@
+<UserControl x:Class="Inow.ToastFace" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:ui="clr-namespace:Inow" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ MinHeight="79" Focusable="False" Foreground="{DynamicResource NotificationTitle}">
+
+ <Grid>
+  <ui:Lens Tint="{DynamicResource CardGlass}" Radius="28" Flat="True"/>
+  <Grid x:Name="FaceContent" Margin="15,12,18,13">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="60"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <ContentPresenter x:Name="Badge" Width="47" Height="47" HorizontalAlignment="Left" ContentTemplate="{DynamicResource IconTemplate}"/>
+   <StackPanel Grid.Column="1" VerticalAlignment="Center">
+    <Grid>
+     <ui:EmojiText x:Name="SourceLabel" Margin="0,0,50,0" TextTrimming="CharacterEllipsis" FontSize="{DynamicResource LabelSize}"
+                   Foreground="{DynamicResource NotificationMeta}" VerticalAlignment="Center"/>
+     <TextBlock x:Name="Timestamp" HorizontalAlignment="Right" IsHitTestVisible="False" FontSize="{DynamicResource CaptionSize}"
+                Foreground="{DynamicResource NotificationMeta}" VerticalAlignment="Center"/>
+    </Grid>
+    <ui:EmojiText x:Name="Heading" FontWeight="Medium" FontSize="{DynamicResource HeadlineSize}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+    <ui:EmojiText x:Name="Body" Foreground="{DynamicResource NotificationBody}" FontSize="{DynamicResource BodySize}" Margin="0,2,0,0"
+                  TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" LineHeight="22" MaxHeight="88" TextTrimming="CharacterEllipsis"/>
+   </StackPanel>
+   <ui:QuickActions x:Name="Actions" Grid.Row="1" Grid.Column="1"/>
+  </Grid>
+ </Grid>
+</UserControl>
