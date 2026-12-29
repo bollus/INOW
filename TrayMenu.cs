@@ -158,7 +158,7 @@ public sealed class ActionList : Grid
             labelText.SetResourceReference(TextBlock.FontSizeProperty, tray ? "LabelSize" : "BodySize");
             line.Children.Add(labelText);
             double inset = tray ? 9 : 12;
-            var b = new Button { Content = line, Height = tray ? 27 : 48, Padding = new Thickness(inset,0,inset,0),
+            var b = new Button { Content = line, Height = tray ? 26 : 48, Padding = new Thickness(inset,0,inset,0),
                 BorderThickness = new Thickness(0), Background = Brushes.Transparent,
                 HorizontalContentAlignment = HorizontalAlignment.Stretch,
                 IsEnabled = item.Execute != null || item.Children != null || item.Load != null };

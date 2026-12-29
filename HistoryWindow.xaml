@@ -63,8 +63,12 @@
       </DockPanel>
       <TextBlock x:Name="SaveHint" Style="{StaticResource Small}" Margin="7,4,0,17"/>
       <DockPanel>
-       <Button x:Name="SettingsButton" DockPanel.Dock="Right" Style="{StaticResource Circle}" Width="46" Height="46" FontSize="20"
+       <Grid DockPanel.Dock="Right">
+       <Button x:Name="SettingsButton" Style="{StaticResource Circle}" Width="46" Height="46" FontSize="20"
                Margin="7,0,0,0" Content="&#xE713;" ToolTip="设置" AutomationProperties.Name="设置" Click="MenuClick"/>
+       <Ellipse x:Name="UpdateDot" Width="10" Height="10" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,3,0"
+                Fill="{DynamicResource Blue}" Visibility="Collapsed" IsHitTestVisible="False"/>
+       </Grid>
        <Button Click="FolderClick" Padding="2,0" ToolTip="打开原始通知文件夹">
         <StackPanel Orientation="Horizontal">
          <TextBlock Style="{StaticResource Symbol}" Text="&#xE8B7;"/><TextBlock Text="通知文件夹" FontSize="{StaticResource LabelSize}"/>
@@ -484,6 +488,20 @@
           </StackPanel>
          </DockPanel>
          <Border Height="1" Margin="54,0,16,0" Background="{DynamicResource Divider}"/>
+         <Button x:Name="SoftwareButton" Click="SoftwareClick" Height="42" Margin="4,3,4,3" BorderThickness="0" Padding="12,0"
+                 Background="Transparent" HorizontalContentAlignment="Stretch" FocusVisualStyle="{StaticResource CapsuleFocus}">
+          <DockPanel>
+           <TextBlock DockPanel.Dock="Right" FontFamily="{StaticResource Symbols}" Foreground="{DynamicResource Secondary}" FontSize="14" Text="&#xE76C;" VerticalAlignment="Center"/>
+           <TextBlock x:Name="VersionHint" DockPanel.Dock="Right" Style="{StaticResource Small}" Margin="6,0,6,0" VerticalAlignment="Center"/>
+           <ui:ContinuousBorder Background="#537394" Width="28" Height="28" CornerRadius="8" Margin="0,0,10,0">
+            <Path Data="M3,7 A7,7 0 0 1 15,5 L16,7 M16,2 V7 H11 M15,11 A7,7 0 0 1 3,13 L2,11 M2,16 V11 H7"
+                  Stroke="White" StrokeThickness="1.65" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+           </ui:ContinuousBorder>
+           <TextBlock FontSize="{StaticResource BodySize}" Text="软件更新" VerticalAlignment="Center"/>
+          </DockPanel>
+         </Button>
+         <Border Height="1" Margin="54,0,16,0" Background="{DynamicResource Divider}"/>
          <Button x:Name="MoreButton" Click="MoreClick" Height="42" Margin="4,3,4,4" BorderThickness="0" Padding="12,0" Background="Transparent" HorizontalContentAlignment="Stretch">
           <DockPanel>
            <TextBlock DockPanel.Dock="Right" FontFamily="{StaticResource Symbols}" Foreground="{DynamicResource Secondary}" FontSize="14" Text="&#xE76C;" VerticalAlignment="Center"/>
@@ -499,6 +517,53 @@
      </ScrollViewer>
     </DockPanel>
     <ui:ActionList x:Name="Commands" Visibility="Collapsed" Margin="18,16,18,21"/>
+    <DockPanel x:Name="UpdatesPanel" Visibility="Collapsed" Margin="19,16,19,19">
+     <Grid DockPanel.Dock="Top" Margin="0,0,0,14">
+      <TextBlock Text="软件更新" FontWeight="Medium" FontSize="{StaticResource SectionSize}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <Button x:Name="UpdateBack" Style="{StaticResource Circle}" HorizontalAlignment="Left" Content="&#xE72B;" ToolTip="返回" Click="UpdateBackClick" AutomationProperties.Name="返回设置"/>
+     </Grid>
+     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel>
+       <ui:ContinuousBorder Style="{StaticResource Preference}" Padding="18,18,18,16">
+        <StackPanel>
+         <DockPanel>
+          <Image Source="Brand.png" Width="52" Height="52" Margin="0,0,13,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel VerticalAlignment="Center">
+           <TextBlock x:Name="UpdateTitle" FontSize="{StaticResource SectionSize}" FontWeight="Medium" TextWrapping="Wrap"/>
+           <TextBlock x:Name="UpdateVersion" Style="{StaticResource Small}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+         </DockPanel>
+         <TextBlock x:Name="UpdateStatus" TextWrapping="Wrap" Style="{StaticResource Small}" Margin="1,15,1,0" AutomationProperties.LiveSetting="Polite"/>
+         <Grid x:Name="DownloadTrack" Height="5" Margin="0,10,0,3" Visibility="Collapsed" IsHitTestVisible="False">
+          <ui:ContinuousBorder IsCapsule="True" Background="{DynamicResource Divider}"/>
+          <ui:ContinuousBorder x:Name="DownloadFill" IsCapsule="True" Background="{DynamicResource Blue}">
+           <ui:ContinuousBorder.RenderTransform><ScaleTransform x:Name="DownloadScale" ScaleX="0"/></ui:ContinuousBorder.RenderTransform>
+          </ui:ContinuousBorder>
+         </Grid>
+         <Grid Margin="0,14,0,0">
+          <Button x:Name="ReleasePage" Style="{StaticResource InlineAction}" HorizontalAlignment="Left" Foreground="{DynamicResource Blue}" Background="Transparent"
+                  Padding="5,0" Click="ReleasePageClick" ToolTip="在浏览器中查看 GitHub Release">
+           <StackPanel Orientation="Horizontal">
+            <TextBlock Text="版本说明" VerticalAlignment="Center"/>
+            <Path Data="M1,9 L9,1 M2,1 H9 V8" Stroke="{DynamicResource Blue}" StrokeThickness="1.35" Margin="5,0,0,0" VerticalAlignment="Center" StrokeLineJoin="Round"/>
+           </StackPanel>
+          </Button>
+          <Button x:Name="UpdateAction" Style="{StaticResource InlineAction}" Height="36" HorizontalAlignment="Right" MinWidth="106" Click="UpdateActionClick"/>
+         </Grid>
+        </StackPanel>
+       </ui:ContinuousBorder>
+       <ui:ContinuousBorder Style="{StaticResource Preference}" Padding="16,13" Margin="0">
+        <DockPanel>
+         <ui:Switch x:Name="AutoCheckSwitch" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0" Click="AutoCheckClick" AutomationProperties.Name="自动检查更新"/>
+         <StackPanel>
+          <TextBlock Text="自动检查更新" FontSize="{StaticResource BodySize}"/>
+          <TextBlock Text="启动后及每 12 小时检查 GitHub 正式版。&#x0a;点击更新后才会下载。" TextWrapping="Wrap" FontSize="{StaticResource CaptionSize}" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+         </StackPanel>
+        </DockPanel>
+       </ui:ContinuousBorder>
+      </StackPanel>
+     </ScrollViewer>
+    </DockPanel>
    </Grid>
   </Grid>
  </Grid>

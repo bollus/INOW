@@ -401,10 +401,13 @@ internal static class Checks
         string testRoot = @"Software\INOW-Check-" + Guid.NewGuid().ToString("N");
         const string testExe = @"C:\Test Folder\通知\INOW.exe";
         var startup = new LoginStartup(testRoot, testExe);
+        var updateFixture = new ReleaseFixture { Size = 81_374_324 };
+        using var updateClient = new System.Net.Http.HttpClient(updateFixture);
+        var updates = new SoftwareUpdates(() => false, () => throw new InvalidOperationException(), new UpdateFeed(updateClient));
         var w = new HistoryWindow(b=> Capture.AutoSave=b, ()=>[new("选择已配对的 iPhone","\uE8EA",
             Load: () => Task.FromResult<MenuAction[]>([
                 new("iPhone Pro", "\uE8EA", () => {}, Checked:true), new("Keyboard", "\uE8EA", () => {})
-            ]))], options, b=>changedPrivacy=b, startup:startup) { ShowActivated=false, ShowInTaskbar=false,
+            ]))], options, b=>changedPrivacy=b, startup:startup, updates:updates) { ShowActivated=false, ShowInTaskbar=false,
             WindowStartupLocation=WindowStartupLocation.Manual, Left=-16000,Top=-16000 };
         w.SetStatus("通知通道正常 · 等待新通知",true,64);
         w.Show();
@@ -850,6 +853,29 @@ internal static class Checks
         await Task.Delay(460);
         Snapshot(Path.ChangeExtension(output, "settings.png"));
         CheckSettingsOutlines(w);
+        Click(w.SoftwareButton);
+        await Task.Delay(225);
+        Assert(w.UpdatesPanel.IsVisible && w.AutoCheckSwitch.IsChecked == true);
+        Assert(updates.CanInstall && w.UpdateAction.IsEnabled && w.UpdateDot.IsVisible);
+        Snapshot(Path.ChangeExtension(output,"update.png"));
+        w.AutoCheckSwitch.IsChecked = false;
+        Click(w.AutoCheckSwitch);
+        Assert(!options.AutoCheckUpdates);
+        updateFixture.Offline = true;
+        await updates.CheckAsync();
+        Assert(updates.State == UpdateState.Failed);
+        GlassTheme.SetAppearance(Appearance.Dark);
+        await Task.Delay(150);
+        Snapshot(Path.ChangeExtension(output,"update-error.png"));
+        updateFixture.Offline = false;
+        updateFixture.Version = SoftwareUpdates.Current;
+        await updates.CheckAsync();
+        Assert(updates.State == UpdateState.Current && !w.UpdateDot.IsVisible && w.UpdateAction.IsEnabled);
+        Snapshot(Path.ChangeExtension(output,"update-current.png"));
+        Click(w.UpdateBack);
+        Assert(w.Options.IsVisible);
+        GlassTheme.SetAppearance(Appearance.Light);
+        await Task.Delay(200);
         // Exercise the actual setting against a private, non-startup test key.
         var user = Microsoft.Win32.Registry.CurrentUser;
         try {
@@ -1574,6 +1600,7 @@ internal static class Checks
     {
         try {
             Privacy().GetAwaiter().GetResult();
+            Task.Run(ReleaseFixture.Check).GetAwaiter().GetResult();
             CheckActions(file);
             Assert(Protocol.ShouldFetch(0, 0) && Protocol.ShouldFetch(1, 0));
             Assert(!Protocol.ShouldFetch(2, 0) && !Protocol.ShouldFetch(0, 4));

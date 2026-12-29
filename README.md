@@ -11,6 +11,7 @@
 
 <p align="center">
   <strong><a href="https://github.com/bollus/INOW/releases/latest/download/INOW-Windows-x64.zip">下载 Windows x64 版</a></strong> ·
+  <a href="https://inow-green.vercel.app/">产品演示</a> ·
   <a href="https://github.com/bollus/INOW/releases">版本记录</a> ·
   <a href="#快速上手">快速上手</a> ·
   <a href="#从源码构建">从源码构建</a> ·
@@ -40,6 +41,8 @@ INOW 通过低功耗蓝牙连接 iPhone，使用 Apple Notification Center Servi
 电脑需运行 **Windows 10（2004 或更高版本）或 Windows 11 的 x64 版本**，并支持低功耗蓝牙。请让 iPhone 保持在电脑的蓝牙范围内。
 
 下载 [INOW-Windows-x64.zip](https://github.com/bollus/INOW/releases/latest/download/INOW-Windows-x64.zip)，完整解压到固定目录，双击 `INOW.exe`。压缩包已包含 .NET 运行时。升级时，先右键托盘图标选择「退出 INOW」，再解压到原目录。
+
+**从 v1.1.0 起，后续升级可直接在应用内完成。** 打开「设置 → 软件更新」或右键托盘选择「检查更新」。发现新版后，点击「更新并重启」。[查看自动检查与更新说明](docs/guide.md#软件更新)
 
 <details>
 <summary>如何校验下载的文件？</summary>
@@ -138,7 +141,8 @@ git push origin v1.0.1
 | [Popup.xaml](Popup.xaml) · [HistoryWindow.xaml](HistoryWindow.xaml) | WPF 悬浮卡片和通知中心 |
 | [NotificationGroups.cs](NotificationGroups.cs) · [StackMotion.cs](StackMotion.cs) | 通知分组、展开与收起 |
 | [Capture.cs](Capture.cs) · [HistoryEntry.cs](HistoryEntry.cs) | 本地保存、历史读取与应用名称匹配 |
-| [site/](site/) | 静态宣传页。自行部署时，把分享包放在 `site/INOW-Windows-x64.zip`，供下载按钮使用。 |
+| [UpdateFeed.cs](UpdateFeed.cs) · [SoftwareUpdates.cs](SoftwareUpdates.cs) | GitHub Release 检查、下载、校验和进程交接 |
+| [site/](site/) | 静态宣传页。部署目录为 `site/`，下载按钮直接指向最新 GitHub Release。 |
 
 项目已包含编译好的 `Lens.ps`。修改 [Lens.hlsl](Lens.hlsl) 后，先运行 `.\CompileLens.ps1` 再构建。
 

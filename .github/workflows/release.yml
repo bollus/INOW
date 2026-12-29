@@ -64,7 +64,9 @@ jobs:
           cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
           **Windows 10 / 11 x64 · iPhone 无需安装 App**
 
-          下载下方的 **INOW-Windows-x64.zip**，完整解压到固定文件夹，双击 **INOW.exe**。已包含 .NET 运行时。升级前请先从托盘退出旧版。
+          从 v1.1.0 起，后续升级可在「设置 → 软件更新」中点击「更新并重启」。
+
+          首次安装或从 v1.0.0 升级，请下载下方的 **INOW-Windows-x64.zip**，从托盘退出旧版后完整解压到固定文件夹，双击 **INOW.exe**。已包含 .NET 运行时。
 
           在 Windows 蓝牙设置中配对 iPhone，右键托盘里的蓝色气泡选择手机，再在 iPhone 上允许「共享系统通知」。连接后请用一条新通知测试。
 

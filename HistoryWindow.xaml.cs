@@ -37,7 +37,7 @@ internal partial class HistoryWindow : Window
     bool settingsRequested;
 
     internal HistoryWindow(Action<bool> setAuto, Func<MenuAction[]> menu, Settings? settings = null,
-        Action<bool>? saveSettings = null, Action? preview = null, LoginStartup? startup = null)
+        Action<bool>? saveSettings = null, Action? preview = null, LoginStartup? startup = null, SoftwareUpdates? updates = null)
     {
         changeAuto = setAuto;
         showMenu = menu;
@@ -45,7 +45,11 @@ internal partial class HistoryWindow : Window
         save = saveSettings;
         demo = preview;
         loginStartup = startup ?? new LoginStartup();
+        this.updates = updates ?? new(() => false, () => {});
         InitializeComponent();
+        this.updates.Changed += RefreshUpdates;
+        Closed += (_,_) => this.updates.Changed -= RefreshUpdates;
+        RefreshUpdates();
         Rows.AddHandler(Button.ClickEvent, new RoutedEventHandler(ToggleGroup));
         DetailActions.Attach(DetailBody);
         Activated += (_,_) => { if (Options.IsVisible) ShowStartupState(loginStartup.Read()); };
@@ -382,7 +386,12 @@ internal partial class HistoryWindow : Window
             return;
         }
         if (Sheet.IsVisible) {
-            if (e.Key == Key.Escape) { if (Commands.IsVisible) Commands.Back(); else CloseSettings(); e.Handled = true; }
+            if (e.Key == Key.Escape) {
+                if (UpdatesPanel.IsVisible) BackFromUpdates();
+                else if (Commands.IsVisible) Commands.Back();
+                else CloseSettings();
+                e.Handled = true;
+            }
             return;
         }
         bool listShortcuts = Rows.IsKeyboardFocusWithin || (Batch && !Query.IsKeyboardFocusWithin && !Raw.IsKeyboardFocusWithin);
@@ -451,7 +460,8 @@ internal partial class HistoryWindow : Window
         Panes.IsHitTestVisible = true;
         var completed = afterStartupPrompt;
         afterStartupPrompt = null;
-        if (settingsRequested) { settingsRequested = false; OpenSettings(); }
+        if (updatesRequested) { updatesRequested = settingsRequested = false; OpenUpdates(); }
+        else if (settingsRequested) { settingsRequested = false; OpenSettings(); }
         else completed?.Invoke();
     }
 
@@ -459,6 +469,7 @@ internal partial class HistoryWindow : Window
     {
         if (StartupPrompt.IsVisible) { settingsRequested = true; return; }
         if (Sheet.IsVisible || DeleteDialog.IsVisible) return;
+        UpdatesPanel.Visibility = Visibility.Collapsed;
         Commands.Visibility = Visibility.Collapsed;
         Options.Visibility = Visibility.Visible;
         SyncSettings();

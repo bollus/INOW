@@ -37,6 +37,7 @@ internal sealed class Settings
     public int RecentHours { get; set; }
     public WeChatMode WeChat { get; set; } = WeChatMode.Sender;
     public bool AutoSave { get; set; } = true;
+    public bool AutoCheckUpdates { get; set; } = true;
     // Older configuration files omit this flag. Upgrades must not prompt again.
     public bool StartupPromptPending { get; set; }
     public int GlassTint { get; set; } = GlassTheme.DefaultTint;
@@ -73,7 +74,15 @@ internal sealed class Program
     ];
     readonly StackHost host = new();
     readonly Settings settings;
-    Program(bool testing = false) => settings = testing ? new Settings() : Settings.Load();
+    readonly SoftwareUpdates updates;
+    readonly bool testing;
+    Program(bool testing = false)
+    {
+        this.testing = testing;
+        settings = testing ? new Settings() : Settings.Load();
+        updates = new(() => history is { IsVisible:true, WindowState: not WindowState.Minimized },
+            () => Application.Current.Shutdown());
+    }
     readonly Forms.NotifyIcon tray = new();
     readonly Dispatcher ui = Dispatcher.CurrentDispatcher;
     string statusText = "";
@@ -93,6 +102,10 @@ internal sealed class Program
         Forms.Application.EnableVisualStyles();
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         GlassTheme.SetAppearance(Appearance.Light);
+        if (args is ["--updated", ..]) {
+            if (!UpdateHandoff.Accept(args)) return 1;
+            args = args.Length == 4 ? [LoginStartup.Argument] : [];
+        }
         if (args.Length == 2 && args[0] == "--check") return Checks.Run(args[1], Samples);
         if (args.Length == 2 && args[0] == "--check-history") {
             app.Startup += async (_,_) => {
@@ -167,6 +180,14 @@ internal sealed class Program
         SystemEvents.UserPreferenceChanged += PreferenceChanged;
         SystemParameters.StaticPropertyChanged += WorkAreaChanged;
         tray.Visible = true;
+        if (!testing) {
+            updates.Discovered += version => {
+                if (!locked && !exiting && settings.AutoCheckUpdates)
+                    tray.ShowBalloonTip(5000, $"INOW {version} 可用", "点击查看更新，下载后将自动重启 INOW。", Forms.ToolTipIcon.Info);
+            };
+            tray.BalloonTipClicked += (_,_) => ViewUpdates();
+            updates.Schedule(settings.AutoCheckUpdates);
+        }
         Apply();
         Restart(announce: !atLogin);
         if (!atLogin && settings.Phone == "" && !(openingHistory && settings.StartupPromptPending)) Guide();
@@ -201,7 +222,7 @@ internal sealed class Program
         if (exiting) return;
         if (history == null) {
             history = new HistoryWindow(enabled => SetAuto(enabled), () => Actions(false),
-                settings, privacyChanged => { Save(); if (privacyChanged) Restart(); }, Demo);
+                settings, privacyChanged => { Save(); if (privacyChanged) Restart(); }, Demo, updates: updates);
             history.Closed += (_,_) => history = null;
             history.Icon = System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(tray.Icon!.Handle,
                 Int32Rect.Empty, System.Windows.Media.Imaging.BitmapSizeOptions.FromEmptyOptions());
@@ -270,6 +291,7 @@ internal sealed class Program
         if (all) {
             items.Add(new("打开通知中心", "\uEA8F", OpenHistory));
             items.Add(new("设置", "\uE713", () => { OpenHistory(); history?.OpenSettings(); }));
+            items.Add(new(updates.Release is { } r ? $"软件更新 · {r.Version}" : "检查更新", "\uE895", ViewUpdates));
         }
         items.Add(new("选择已配对的 iPhone", "\uE8EA", Load: PhoneChoices, Separate: all));
         items.Add(new("蓝牙与连接", "\uE702", Children: [
@@ -345,6 +367,12 @@ internal sealed class Program
                 settings.Phone = device.Id; Save(); Restart();
             }, Checked:settings.Phone == device.Id));
         } catch { return [new("请检查蓝牙是否已打开", "\uE702")]; }
+    }
+
+    void ViewUpdates()
+    {
+        OpenHistory();
+        history?.OpenUpdates();
     }
 
     void ShowTrayMenu()
@@ -441,6 +469,7 @@ internal sealed class Program
 
     void Stop()
     {
+        updates.Stop();
         Capture.WriteFailed -= WriteError;
         Diagnostics.Log("stop");
         exiting = true;
