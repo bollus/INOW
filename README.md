@@ -10,6 +10,8 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://github.com/bollus/INOW/releases/latest/download/INOW-Windows-x64.zip">下载 Windows x64 版</a></strong> ·
+  <a href="https://github.com/bollus/INOW/releases">版本记录</a> ·
   <a href="#快速上手">快速上手</a> ·
   <a href="#从源码构建">从源码构建</a> ·
   <a href="docs/guide.md">使用指南</a> ·
@@ -37,8 +39,19 @@ INOW 通过低功耗蓝牙连接 iPhone，使用 Apple Notification Center Servi
 
 电脑需运行 **Windows 10（2004 或更高版本）或 Windows 11 的 x64 版本**，并支持低功耗蓝牙。请让 iPhone 保持在电脑的蓝牙范围内。
 
-- **已有分享包**　将 `INOW-Windows-x64.zip` 完整解压到固定目录，双击 `INOW.exe`。分享包已包含 .NET 运行时。
-- **从 GitHub 下载**　选择 **Code → Download ZIP** 获取源码。解压后，按[构建步骤](#从源码构建)生成 `INOW.exe`。
+下载 [INOW-Windows-x64.zip](https://github.com/bollus/INOW/releases/latest/download/INOW-Windows-x64.zip)，完整解压到固定目录，双击 `INOW.exe`。压缩包已包含 .NET 运行时。升级时，先右键托盘图标选择「退出 INOW」，再解压到原目录。
+
+<details>
+<summary>如何校验下载的文件？</summary>
+
+从[同一版本的发布页](https://github.com/bollus/INOW/releases/latest)下载 `INOW-Windows-x64.zip.sha256`，与压缩包放在同一个文件夹。在该目录中打开 PowerShell，运行以下命令。结果为 `True` 表示文件与该版本发布的校验值一致。
+
+```powershell
+$expected = (Get-Content .\INOW-Windows-x64.zip.sha256 -Raw).Split(' ')[0]
+(Get-FileHash .\INOW-Windows-x64.zip -Algorithm SHA256).Hash -eq $expected
+```
+
+</details>
 
 > [!IMPORTANT]
 > 默认开启自动保存，通知以**明文 JSON** 格式保存在当前 Windows 用户的本地目录中，可能包含私信、验证码和密钥。只想看悬浮提醒时，可在连接前关闭左下角的「自动保存」。已有记录会保留。
@@ -77,7 +90,7 @@ INOW 不会按条数或时间自动清理文件。「设置 → 通知整理 →
 
 ## 从源码构建
 
-在 Windows 上安装 **.NET 8 SDK**，在仓库根目录打开 PowerShell。以下命令生成包含运行时的 Windows x64 版本，首次构建需要还原 NuGet 依赖。
+克隆仓库或通过 **Code → Download ZIP** 获取源码。在 Windows 上安装 **.NET 8 SDK**，在仓库根目录打开 PowerShell。以下命令生成包含运行时的 Windows x64 版本，首次构建需要还原 NuGet 依赖。
 
 ```powershell
 dotnet publish .\INOW.csproj -c Release -r win-x64 --self-contained true `
@@ -103,6 +116,19 @@ foreach ($name in 'check', 'check-history', 'smoke') {
 ```
 
 </details>
+
+### 自动发布
+
+[Windows release](https://github.com/bollus/INOW/actions/workflows/release.yml) 在收到 `v主版本.次版本.修订号` 格式的标签时构建 Windows x64 程序。工作流会解压成品并运行 `--check`，校验通过后才发布 GitHub Release、压缩包和 SHA-256 校验文件。
+
+日常推送到 `main` 不会发布。维护者可在 Actions 页面选择 **Run workflow** 试构建，成功后从该次运行的 **Artifacts** 下载测试包。准备正式发布时，在待发布的提交上创建并推送新标签。例如发布 `v1.0.1` 时运行以下命令。
+
+```powershell
+git tag -a v1.0.1 -m "INOW v1.0.1"
+git push origin v1.0.1
+```
+
+也可以在本机使用 PowerShell 7 运行 `./scripts/release.ps1 -Tag v1.0.1`，在 `obj/release/v1.0.1/` 生成同格式的文件。这个脚本只打包和测试，不创建标签或上传文件。
 
 ### 项目结构
 
