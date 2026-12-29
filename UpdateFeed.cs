@@ -36,18 +36,26 @@ internal sealed class UpdateFeed
         return request;
     }
 
+    static Version ParseTag(string? tag)
+    {
+        if (tag is not {Length: > 1} || !Version.TryParse(tag[1..], out var version) ||
+            version.Build < 0 || version.Revision >= 0 || tag != $"v{version}") throw new InvalidDataException();
+        return version;
+    }
+
     internal async Task<AppRelease?> LatestAsync(Version current, CancellationToken token)
     {
         using var request = Request(Endpoint);
         request.Headers.Accept.ParseAdd("application/vnd.github+json");
         using var response = await http.SendAsync(request, token).ConfigureAwait(false);
+        if ((int)response.StatusCode == 429 || ((int)response.StatusCode == 403 &&
+            response.Headers.TryGetValues("X-RateLimit-Remaining", out var remaining) && remaining.Contains("0")))
+            return await FromReleasePageAsync(current, token).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
         using var document = JsonDocument.Parse(await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false));
         var root = document.RootElement;
         if (root.GetProperty("draft").GetBoolean() || root.GetProperty("prerelease").GetBoolean()) return null;
-        var tag = root.GetProperty("tag_name").GetString();
-        if (tag is not {Length: > 1} || !Version.TryParse(tag[1..], out var version) ||
-            version.Build < 0 || version.Revision >= 0 || tag != $"v{version}") throw new InvalidDataException();
+        var version = ParseTag(root.GetProperty("tag_name").GetString());
         if (version <= current) return null;
         var asset = root.GetProperty("assets").EnumerateArray()
             .Single(a => a.GetProperty("name").GetString() == AppRelease.Asset);
@@ -60,11 +68,36 @@ internal sealed class UpdateFeed
         return release;
     }
 
-    async Task<HttpResponseMessage> GetPackageAsync(AppRelease release, CancellationToken token)
+    // Shared networks can exhaust the anonymous API quota. Use only GitHub's
+    // canonical latest-release redirect and the checksum published by our workflow.
+    async Task<AppRelease?> FromReleasePageAsync(Version current, CancellationToken token)
     {
-        string url = release.Download;
+        const string prefix = AppRelease.Repository + "/releases/tag/";
+        using var request = Request(AppRelease.Repository + "/releases/latest");
+        using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+        if ((int)response.StatusCode is not (302 or 307) ||
+            response.Headers.Location is not { IsAbsoluteUri: true } location ||
+            !location.AbsoluteUri.StartsWith(prefix, StringComparison.Ordinal)) throw new InvalidDataException();
+        var version = ParseTag(location.AbsoluteUri[prefix.Length..]);
+        if (version <= current) return null;
+
+        var release = new AppRelease(version, 0, "");
+        using var checksum = await GetAssetAsync(release.Download + ".sha256", token).ConfigureAwait(false);
+        if (checksum.Content.Headers.ContentLength is not (> 64 and <= 256)) throw new InvalidDataException();
+        string line = (await checksum.Content.ReadAsStringAsync(token).ConfigureAwait(false)).TrimEnd();
+        if (line.Length <= 64 || line[64..] != "  " + AppRelease.Asset || !line[..64].All(char.IsAsciiHexDigit))
+            throw new InvalidDataException();
+        using var package = await GetAssetAsync(release.Download, token, head:true).ConfigureAwait(false);
+        if (package.Content.Headers.ContentLength is not long size || size is <= 0 or > MaxZip)
+            throw new InvalidDataException();
+        return release with { Size = size, Digest = line[..64] };
+    }
+
+    async Task<HttpResponseMessage> GetAssetAsync(string url, CancellationToken token, bool head = false)
+    {
         for (int i = 0; i < 4; i++) {
             using var request = Request(url);
+            if (head) request.Method = HttpMethod.Head;
             var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
             if (response.StatusCode == System.Net.HttpStatusCode.OK) return response;
             using (response) {
@@ -82,7 +115,7 @@ internal sealed class UpdateFeed
     // Only the fixed executable is read from the archive. No ZIP paths become local paths.
     internal async Task StageAsync(AppRelease release, string destination, IProgress<int> progress, CancellationToken token)
     {
-        using var response = await GetPackageAsync(release, token).ConfigureAwait(false);
+        using var response = await GetAssetAsync(release.Download, token).ConfigureAwait(false);
         if (response.Content.Headers.ContentLength is long length && length != release.Size)
             throw new InvalidDataException();
         using var archive = new FileStream(destination + ".zip", FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None,
