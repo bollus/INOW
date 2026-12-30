@@ -11,6 +11,7 @@
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="external" viewBox="0 0 12 12"><path d="M2 10 10 2M2.5 2H10v7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M1 1h10.2v10.2H1zm11.8 0H23v10.2H12.8zM1 12.8h10.2V23H1zm11.8 0H23V23H12.8z"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.65" fill="none"/><path fill="currentColor" d="M9 7.8Q9 7 9.8 7.5l7 4q.9.5 0 1l-7 4Q9 17 9 16.2Z"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
@@ -20,7 +21,10 @@
 <header>
  <nav class="wrap" aria-label="主导航">
   <a href="#top" class="logo" title="iPhone Notifications on Windows"><img src="assets/inow.png" width="32" height="32" alt="">INOW</a>
-  <div id="links"><a href="#features">功能亮点</a><a href="#start">快速上手</a><a href="#faq">常见问题</a></div>
+  <div id="links">
+   <a href="#features">功能亮点</a><a href="#start">快速上手</a><a href="#faq">常见问题</a>
+   <a class="repo" href="https://github.com/bollus/INOW" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库（新标签页打开）">GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+  </div>
   <a class="button small" href="https://github.com/bollus/INOW/releases/latest/download/INOW-Windows-x64.zip">下载</a>
   <button id="menu" aria-controls="links" aria-expanded="false" aria-label="导航菜单"><i></i><i></i></button>
  </nav>
@@ -99,7 +103,11 @@
   <p>Windows 10 / 11 · x64 · 内含 .NET 运行时</p>
  </section>
 </main>
-<footer><div class="wrap"><b>INOW</b><a href="#top">回到顶部 ↑</a></div></footer>
+<footer><div class="wrap">
+ <b>INOW</b>
+ <a class="repo" href="https://github.com/bollus/INOW" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库（新标签页打开）">GitHub 仓库<svg aria-hidden="true"><use href="#external"/></svg></a>
+ <a href="#top">回到顶部 ↑</a>
+</div></footer>
 <dialog id="demo" aria-labelledby="demoTitle">
  <div class="player">
   <button aria-label="关闭演示" id="close">×</button>

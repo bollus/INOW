@@ -545,21 +545,34 @@
                   Padding="5,0" Click="ReleasePageClick" ToolTip="在浏览器中查看 GitHub Release">
            <StackPanel Orientation="Horizontal">
             <TextBlock Text="版本说明" VerticalAlignment="Center"/>
-            <Path Data="M1,9 L9,1 M2,1 H9 V8" Stroke="{DynamicResource Blue}" StrokeThickness="1.35" Margin="5,0,0,0" VerticalAlignment="Center" StrokeLineJoin="Round"/>
+            <Path Data="{StaticResource ExternalMark}" Stroke="{DynamicResource Blue}" StrokeThickness="1.35" Margin="5,0,0,0" VerticalAlignment="Center" StrokeLineJoin="Round"/>
            </StackPanel>
           </Button>
           <Button x:Name="UpdateAction" Style="{StaticResource InlineAction}" Height="36" HorizontalAlignment="Right" MinWidth="106" Click="UpdateActionClick"/>
          </Grid>
         </StackPanel>
        </ui:ContinuousBorder>
-       <ui:ContinuousBorder Style="{StaticResource Preference}" Padding="16,13" Margin="0">
-        <DockPanel>
-         <ui:Switch x:Name="AutoCheckSwitch" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0" Click="AutoCheckClick" AutomationProperties.Name="自动检查更新"/>
-         <StackPanel>
-          <TextBlock Text="自动检查更新" FontSize="{StaticResource BodySize}"/>
-          <TextBlock Text="启动后及每 12 小时检查 GitHub 正式版。&#x0a;点击更新后才会下载。" TextWrapping="Wrap" FontSize="{StaticResource CaptionSize}" Style="{StaticResource Small}" Margin="0,4,0,0"/>
-         </StackPanel>
-        </DockPanel>
+       <ui:ContinuousBorder Style="{StaticResource Preference}" Padding="0" Margin="0">
+        <StackPanel>
+         <DockPanel Margin="16,13">
+          <ui:Switch x:Name="AutoCheckSwitch" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0" Click="AutoCheckClick" AutomationProperties.Name="自动检查更新"/>
+          <StackPanel>
+           <TextBlock Text="自动检查更新" FontSize="{StaticResource BodySize}"/>
+           <TextBlock Text="启动后及每 12 小时检查 GitHub 正式版。&#x0a;点击更新后才会下载。" TextWrapping="Wrap" FontSize="{StaticResource CaptionSize}" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+          </StackPanel>
+         </DockPanel>
+         <Border Height="1" Margin="16,0" Background="{DynamicResource Divider}"/>
+         <Button x:Name="RepositoryPage" Click="RepositoryPageClick" Height="42" Margin="4,3,4,4" Padding="12,0"
+                 BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch" FocusVisualStyle="{StaticResource CapsuleFocus}"
+                 AutomationProperties.Name="在浏览器中打开 INOW 的 GitHub 仓库" ToolTip="在浏览器中打开 github.com/bollus/INOW">
+          <DockPanel>
+           <Path DockPanel.Dock="Right" Data="{StaticResource ExternalMark}" Stroke="{DynamicResource Blue}" StrokeThickness="1.35"
+                 StrokeLineJoin="Round" VerticalAlignment="Center" Margin="6,0,2,0"/>
+           <TextBlock DockPanel.Dock="Right" Text="bollus/INOW" Style="{StaticResource Small}" VerticalAlignment="Center"/>
+           <TextBlock Text="GitHub 仓库" FontSize="{StaticResource BodySize}" Foreground="{DynamicResource Blue}" VerticalAlignment="Center"/>
+          </DockPanel>
+         </Button>
+        </StackPanel>
        </ui:ContinuousBorder>
       </StackPanel>
      </ScrollViewer>

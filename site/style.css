@@ -9,6 +9,8 @@ header{position:sticky;top:0;z-index:8;background:#ffffffea;backdrop-filter:blur
 nav,.logo,#links,.actions,.button,.play,footer .wrap{display:flex;align-items:center}
 nav{height:64px;gap:36px}.logo{gap:10px;font-size:22px;font-weight:680;letter-spacing:-.7px;margin-right:auto}
 #links{gap:34px;font-size:14px;color:#343438}
+.repo{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap}
+.repo svg{width:.78em;height:.78em}
 #links a:hover,footer a:hover{color:var(--blue)}#menu{display:none}
 .button{display:inline-flex;gap:10px;justify-content:center;color:#fff;background:var(--action);font-weight:500;font-size:17px;border-radius:60px;padding:0 26px;min-height:50px;transition:background .25s,transform .25s}
 .button:hover{background:#0782f9;transform:translateY(-1px)}.button:active{transform:scale(.98)}
@@ -137,7 +139,7 @@ code{font: .95em Consolas,monospace}
 .closing p[lang=en]{margin:8px 0 30px;font-size:clamp(18px,2vw,25px);letter-spacing:-.02em}
 .closing p{font-size:14px;margin-top:15px;color:var(--muted)}
 footer{background:var(--cloud);font-size:13px;color:#626267}
-footer .wrap{padding:24px 0;gap:20px}footer a{margin-left:auto}
+footer .wrap{padding:24px 0;gap:20px}footer b{margin-right:auto}
 footer b{color:#28282d;font-size:16px}
 body:has(dialog[open]){overflow:hidden}
 dialog{margin:auto;padding:0;border:none;width:min(1000px,94vw,132vh);max-height:96dvh;background:transparent;overflow:auto}
@@ -172,6 +174,7 @@ dialog::backdrop{background:#10122a88;backdrop-filter:blur(12px)}
  .expanded #menu i:first-child{transform:translateY(3.8px) rotate(45deg)}.expanded #menu i:last-child{transform:translateY(-3.8px) rotate(-45deg)}
  #links{display:none}.expanded #links{display:grid;position:absolute;top:100%;left:0;width:100%;font-size:17px;font-weight:500;background:white;padding:5px 5% 18px;box-shadow:0 16px 18px #2b3c7410;gap:0}
  #links a{padding:14px 0}
+ #links a:focus-visible{border-radius:12px;outline-width:2px;outline-offset:1px}
  .intro{padding-top:54px}
  h1{font-size:clamp(37px,9.9vw,59px);letter-spacing:-.04em;line-height:1.19}
  h1 span{display:block}

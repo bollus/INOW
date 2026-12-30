@@ -857,6 +857,13 @@ internal static class Checks
         await Task.Delay(225);
         Assert(w.UpdatesPanel.IsVisible && w.AutoCheckSwitch.IsChecked == true);
         Assert(updates.CanInstall && w.UpdateAction.IsEnabled && w.UpdateDot.IsVisible);
+        string? openedPage = null;
+        w.OpenBrowser = url => openedPage = url;
+        Assert(w.RepositoryPage.IsVisible && w.RepositoryPage.Focusable && w.RepositoryPage.ActualHeight >= 40);
+        Click(w.RepositoryPage);
+        Assert(openedPage == "https://github.com/bollus/INOW");
+        Click(w.ReleasePage);
+        Assert(openedPage == updates.Release!.Notes && openedPage != AppRelease.Repository);
         Snapshot(Path.ChangeExtension(output,"update.png"));
         w.AutoCheckSwitch.IsChecked = false;
         Click(w.AutoCheckSwitch);
@@ -867,6 +874,12 @@ internal static class Checks
         GlassTheme.SetAppearance(Appearance.Dark);
         await Task.Delay(150);
         Snapshot(Path.ChangeExtension(output,"update-error.png"));
+        Click(w.RepositoryPage);
+        Assert(openedPage == AppRelease.Repository && updates.State == UpdateState.Failed);
+        w.OpenBrowser = _ => throw new System.ComponentModel.Win32Exception();
+        Click(w.RepositoryPage);
+        Assert(w.UpdateStatus.Text.EndsWith(AppRelease.Repository, StringComparison.Ordinal));
+        w.OpenBrowser = url => openedPage = url;
         updateFixture.Offline = false;
         updateFixture.Version = SoftwareUpdates.Current;
         await updates.CheckAsync();

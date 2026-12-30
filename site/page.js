@@ -102,9 +102,18 @@ function toggleMenu(open){
   menu.setAttribute('aria-expanded',String(open));
   $('header').classList.toggle('expanded',open);
 }
-menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+menu.onclick=e=>{
+  const open=menu.getAttribute('aria-expanded')!=='true';
+  toggleMenu(open);
+  if(open && e.detail===0) $('#links a').focus();
+};
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){
+    toggleMenu(false);
+    menu.focus();
+  }
+});
 const demo=$('#demo'),pause=$('#pause'),title=$('#demoTitle');
 $('#demo .screen').insertAdjacentHTML('beforeend','<img class="history" alt="" src="assets/center.png">');
 for (const time of $$('#demo time'))time.textContent='现在';

@@ -159,6 +159,7 @@
  <Geometry x:Key="CopyMark">M4.8,3.6 V2.8 Q4.8,1 6.6,1 H11.8 Q13.8,1 13.8,3 V8.2 Q13.8,10 12,10 H11.5 M3,4.5 H8.4 Q10.3,4.5 10.3,6.4 V12.1 Q10.3,14 8.4,14 H3 Q1.1,14 1.1,12.1 V6.4 Q1.1,4.5 3,4.5 Z</Geometry>
  <Geometry x:Key="LinkMark">M6,5 L8.5,2.5 A3.3,3.3 0 1 1 13.2,7.2 L10.7,9.7 M9,10.6 L6.5,13.1 A3.3,3.3 0 1 1 1.8,8.4 L4.3,5.9 M5,10.3 L10,5.3</Geometry>
  <Geometry x:Key="CheckMark">M1.5,8 L5.8,12.2 L13.8,3</Geometry>
+ <Geometry x:Key="ExternalMark">M1,9 L9,1 M2,1 H9 V8</Geometry>
  <Geometry x:Key="RetryMark">M2,2 V6 H6 M2,6 A6,6 0 1 1 2,10</Geometry>
  <Style x:Key="AlertPanel" TargetType="ContentControl">
   <Setter Property="Focusable" Value="False"/>

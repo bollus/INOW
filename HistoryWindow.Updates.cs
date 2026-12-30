@@ -49,11 +49,21 @@ internal partial class HistoryWindow
         } else _ = updates.CheckAsync();
     }
 
-    void ReleasePageClick(object sender, RoutedEventArgs e)
+    internal Action<string> OpenBrowser { get; set; } = url =>
+        Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+
+    void RepositoryPageClick(object sender, RoutedEventArgs e) => OpenProjectPage(AppRelease.Repository);
+
+    void ReleasePageClick(object sender, RoutedEventArgs e) =>
+        OpenProjectPage(updates.Release?.Notes ?? AppRelease.Repository + "/releases/latest");
+
+    void OpenProjectPage(string url)
     {
-        string url = updates.Release?.Notes ?? AppRelease.Repository + "/releases/latest";
-        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
-        catch (Exception) { UpdateStatus.Text = "无法打开浏览器，请访问 github.com/bollus/INOW/releases"; }
+        try { OpenBrowser(url); }
+        catch (System.ComponentModel.Win32Exception) {
+            UpdateStatus.Text = $"无法打开浏览器，请手动访问 {url}";
+            UpdateStatus.SetResourceReference(TextBlock.ForegroundProperty, "DangerInk");
+        }
     }
 
     void RefreshUpdates()
