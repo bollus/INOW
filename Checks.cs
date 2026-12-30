@@ -610,7 +610,7 @@ internal static class Checks
             w.Query.Clear();
             w.Query.Text = "技术讨论";
             string? copied = null;
-            w.DetailActions.Copy = s => copied = s;
+            w.DetailActions.Copy = s => { copied = s; return Task.FromResult(true); };
             Assert(!w.DetailBody.Value.Contains("Demo_Only") && !((HistoryEntry)w.Rows.Items[0]).Preview.Contains("Demo_Only"));
             Click(w.DetailActions.CopyButton);
             Assert(copied == "Demo_Only-Example002");
@@ -827,7 +827,7 @@ internal static class Checks
         Point LinkPosition() => quick.LinkButton.TranslatePoint(new Point(), root);
         Point originalPosition = LinkPosition();
         string? copiedCode = null;
-        quick.Copy = value => copiedCode = value;
+        quick.Copy = value => { copiedCode = value; return Task.FromResult(true); };
         Click(quick.CopyButton);
         Assert(copiedCode == "012305" && quick.Tick.Visibility == Visibility.Visible);
         if (SystemParameters.ClientAreaAnimation) Assert(quick.Tick.HasAnimatedProperties);
@@ -841,7 +841,7 @@ internal static class Checks
         Assert(quick.Feedback.Opacity == 1 && LinkPosition() == originalPosition);
         await Task.Delay(610);
         Assert(quick.Feedback.Opacity == 0 && quick.CopyContents.Opacity == 1 && LinkPosition() == originalPosition);
-        quick.Copy = _ => throw new System.Runtime.InteropServices.ExternalException();
+        quick.Copy = _ => Task.FromResult(false);
         Click(quick.CopyButton);
         Assert(quick.Tick.Visibility == Visibility.Hidden && quick.FeedbackLabel.Text == "请重试");
         await CheckSelected(0);
@@ -1415,7 +1415,7 @@ internal static class Checks
                 }
                 q.Set("测试","","验证码：012345，5 分钟内有效。","com.tencent.xin");
                 if (i % 2 == 1) {
-                    q.Copy = _ => {};
+                    q.Copy = _ => Task.FromResult(true);
                     q.CopyButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
                 }
                 p.CanvasRoot.Measure(new Size(402, double.PositiveInfinity));
@@ -1518,10 +1518,20 @@ internal static class Checks
         stacked.RemoveMember(31);
         Assert(stacked.Id == 32 && stacked.StackToggle.Visibility == Visibility.Collapsed);
         var actions = popup.Actions;
-        actions.Copy = text => copied = text;
+        // A failed retry from an older click must not replace a newer success.
+        var pendingCopy = new TaskCompletionSource<bool>();
+        actions.Copy = _ => pendingCopy.Task;
+        Click(actions.CopyButton);
+        actions.Copy = text => { copied = text; return Task.FromResult(true); };
         Assert(copied == null && actions.LinkSlot.Parent == null);
         Click(actions.CopyButton);
+        pendingCopy.SetResult(false);
         Assert(copied == "000012" && actions.FeedbackLabel.Text == "已复制" && actions.Feedback.Opacity == 1);
+        Assert(actions.Tick.Visibility == Visibility.Visible && actions.Retry.Visibility == Visibility.Hidden);
+        actions.Copy = _ => Task.FromResult(false);
+        Click(actions.CopyButton);
+        Assert(actions.FeedbackLabel.Text == "请重试" && actions.Retry.Visibility == Visibility.Visible);
+        actions.Copy = text => { copied = text; return Task.FromResult(true); };
         popup.SetNotice(new(-9, "信息", "10086", "【测试】００７ １２６，五分钟内有效。", 4, "com.apple.MobileSMS"), 5);
         Assert(actions.CopyButton.ToolTip as string == "复制验证码 007126" && copied == "000012" && actions.Feedback.Opacity == 0);
         Assert(!actions.HasOverflow && actions.CopyLabel.Text == "007126");
@@ -1677,7 +1687,7 @@ internal static class Checks
             Assert(cards[1].Actions.HasOverflow && cards[1].Actions.LinkButton.ActualHeight == 26);
             CheckActionGap(cards[1].CanvasRoot, cards[1].Actions);
             cards[0].RevealActions(true);
-            cards[0].Actions.Copy = _ => {};
+            cards[0].Actions.Copy = _ => Task.FromResult(true);
             cards[0].Actions.CopyButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
             cards[0].CanvasRoot.InvalidateMeasure();
             RenderCards(Path.ChangeExtension(file, "copied-dark.png"));

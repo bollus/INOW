@@ -581,8 +581,9 @@ internal partial class HistoryWindow : Window
     async void CopyRaw(object sender, RoutedEventArgs e)
     {
         int version = ++copyVersion;
-        try { QuickActions.CopyPrivate(Raw.Text); CopyButton.Content = "已复制"; }
-        catch (System.Runtime.InteropServices.ExternalException) { CopyButton.Content = "重试"; }
+        bool copied = await PrivateClipboard.CopyAsync(CopyButton, Raw.Text);
+        if (closed || version != copyVersion) return;
+        CopyButton.Content = copied ? "已复制" : "重试";
         await Task.Delay(1450);
         if (!closed && version == copyVersion) CopyButton.Content = "复制原文";
     }

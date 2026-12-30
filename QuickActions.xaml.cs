@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -16,14 +15,18 @@ namespace Inow;
 public partial class QuickActions : UserControl
 {
     NoticeActions actions = new(null, []);
-    internal Action<string> Copy { get; set; } = CopyPrivate;
+    internal Func<string, Task<bool>> Copy { get; set; }
     int revision;
     bool compact;
     EmojiText body = null!;
     internal Hyperlink? InlineLink { get; private set; }
     internal bool HasOverflow => Overflow.Children.Count > 0 && Visibility == Visibility.Visible;
 
-    public QuickActions() => InitializeComponent();
+    public QuickActions()
+    {
+        InitializeComponent();
+        Copy = value => PrivateClipboard.CopyAsync(CopyButton, value);
+    }
 
     internal void Attach(EmojiText target, bool compact = false)
     {
@@ -231,23 +234,11 @@ public partial class QuickActions : UserControl
         Fade(Feedback, success.HasValue ? 1 : 0, animate);
     }
 
-    internal static void CopyPrivate(string value)
-    {
-        var data = new DataObject();
-        data.SetText(value, TextDataFormat.UnicodeText);
-        // Ask Windows to omit the code from clipboard history and cross-device sync.
-        using var marker = new MemoryStream(new byte[] { 1, 0, 0, 0 });
-        data.SetData("ExcludeClipboardContentFromMonitorProcessing", marker, false);
-        Clipboard.SetDataObject(data, true);
-    }
-
     async void CopyCode(object sender, RoutedEventArgs e)
     {
         if (actions.Code is not { } code) return;
         int current = ++revision;
-        bool copied;
-        try { Copy(code); copied = true; }
-        catch (Exception) { copied = false; }
+        bool copied = await Copy(code);
         if (current != revision) return;
         ShowFeedback(copied);
         await Task.Delay(1600);
